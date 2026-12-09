@@ -1,0 +1,27 @@
+{
+  "DSACMS": {
+     "exclude": [
+    "iv-cbv-payroll",
+    "fast-facts-2.0",
+    "testing-repository",
+    "npd-endpoint-api-validator",
+    "npd_vrdc_python_projects",
+    "npd_VEINHasher",
+    "npd_nucc_slurp",
+    "npd_ehr_fhir_npi_slurp",
+    "npd_csviper",
+    "npd_plainerflow",
+    "npd_cicadence",
+    "npd_plan_scrape",
+    "verification-service-api",
+    "dsac_quarto_demo",
+    "npd-data",
+    "emmy-agent-marketplace",
+    "fdsh-utils",
+    "durc_is_crud"
+  ]
+  },
+  "GSA-SHARE-IT": {
+    "exclude": ["Hopper"]
+  }
+}

@@ -50,14 +50,14 @@ npm run dev
 
 This starts Eleventy in serve mode and rebuilds on changes.
 
-To generate a new metrics snapshot, you'll need a `GH_TOKEN` with read access to the org, then run:
+To generate a new metrics snapshot, you'll need a `GH_TOKEN` with read access to all organizations configured in `sources/repository_sources.json`, then run:
 
 ```
 export GH_TOKEN=<your_token>
 python3 scripts/generate_metrics.py <start_date> <end_date>
 ```
 
-Dates use `YYYY-MM-DD` format. `end_date` is optional and defaults to today. The output is written to `metrics_data/data/`; update `DATA_FILE` in `src/metrics-data.js` to point the site at the new file.
+Dates use `YYYY-MM-DD` format. `end_date` is optional and defaults to today. The output is written to `metrics_data/data/` as one JSON object keyed by organization. Each organization's `exclude` list is applied before metrics are collected, and the site aggregates repositories across the organizations in the snapshot. Update `DATA_FILE` in `src/metrics-data.js` to point the site at the generated file.
 
 ### Workflow and Branching
 
