@@ -40,14 +40,32 @@ function uniqueLocations(repos) {
   return [...locations];
 }
 
+function getSnapshotData(raw) {
+  if (Array.isArray(raw?.repos)) {
+    return {
+      period: raw.period || { start: null, end: null },
+      repos: raw.repos,
+    };
+  }
+
+  const organizations = Object.values(raw || {}).filter((orgData) =>
+    Array.isArray(orgData?.repos)
+  );
+  return {
+    period: organizations[0]?.period || { start: null, end: null },
+    repos: organizations.flatMap((orgData) => orgData.repos),
+  };
+}
+
 export async function loadYearInReviewData() {
   try {
     const res = await fetch(`data/${DATA_FILE}`);
     const raw = await res.json();
-    const repos = raw.repos || [];
+    const snapshot = getSnapshotData(raw);
+    const repos = snapshot.repos;
 
     return {
-      period: raw.period || { start: null, end: null },
+      period: snapshot.period,
       heat: {
         commits: sumBy(repos, "total_commit_count"),
         committers: uniqueCommitterCount(repos),

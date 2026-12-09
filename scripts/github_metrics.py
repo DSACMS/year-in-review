@@ -330,13 +330,14 @@ class GithubMetrics:
 
     # ---- Orchestration -------------------------------------------------------
 
-    def get_data(self, org_name):
+    def get_data(self, org_name, excluded_repositories=()):
         try:
             org = self.g.get_organization(org_name)
         except Exception as e:
             print(f"Error getting organization {org_name}: {e}")
             raise
 
+        excluded_repositories = set(excluded_repositories)
         data = {
             "period": {"start": self.log_history_start, "end": self.log_history_end},
             "generated_at": self.now.isoformat(),
@@ -346,9 +347,10 @@ class GithubMetrics:
 
         repos = []
         for repo in org.get_repos(type="public"):
+            if repo.archived or repo.name in excluded_repositories:
+                continue
             self._check_rate_limit()
-            if not repo.archived:  # archived repos don't count toward this year's review
-                repos.append(repo)
+            repos.append(repo)
 
         total_repos = 0
         for repo in repos:
