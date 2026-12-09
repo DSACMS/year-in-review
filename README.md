@@ -7,25 +7,32 @@ Generates a prototype "Year in Review" report of Open Source activity and impact
 This repository calculates GitHub metrics from publicly available data and turns them into a scrollable page with fun animations, celebrating and rewarding the people who contribute to DSACMS's open source projects.
 
 ### Project Vision
+
 <!-- TODO: What is the vision for this project? -->
+
 It's the vision of this project to provide a comprehensive, performant, and trustworthy platform to transform the way that the CMS enterprise shares and uses data.
 
 ### Project Mission
+
 <!-- TODO: Write a mission statement for this project. -->
+
 The goal of the project is to prototype a Year-in-Review website to highlight yearly Open Source achievements at DSACMS. The inspiration for this project comes from other Open Source offices with similar initiatives to share and inspire Open Source collaboration.
 
 ### Agency Mission
+
 <!-- TODO: Must include since this is an agency-led project -->
+
 This aligns with the overarching mission to enable the CMS Enterprise to drive innovation in data sharing so that beneficiaries and their healthcare partners have the data they need to make informed decisions about their healthcare.
 
 ### Team Mission
+
 <!-- TODO: Must include since this is an agency-led project -->
+
 This aligns with the mission of the Open Source Program Office to define and implement programs, policies, and projects that guide organizational open source efforts.
 
 ## Core Team
 
 A list of core team members responsible for the code and documentation in this repository can be found in [COMMUNITY.md](COMMUNITY.md).
-
 
 ## Repository Structure
 
@@ -34,6 +41,8 @@ A list of core team members responsible for the code and documentation in this r
 ├── scripts/
 │   ├── github_metrics.py
 │   └── generate_metrics.py
+├── sources/
+│   └── repository_sources.json
 ├── metrics_data/
 │   └── data/
 └── src/
@@ -42,12 +51,13 @@ A list of core team members responsible for the code and documentation in this r
     └── _includes/
 ```
 
-- `scripts/github_metrics.py` pulls commit, contributor, star, watcher, fork, and merged-PR counts from the GitHub API.
-- `scripts/generate_metrics.py` is the CLI entrypoint that runs `scripts/github_metrics.py` for a date range and writes a JSON snapshot.
+- `sources/repository_sources.json` lists the GitHub organizations to fetch and their per-organization `exclude` lists.
+- `scripts/generate_metrics.py` reads that configuration and writes one combined JSON snapshot keyed by organization.
+- `scripts/github_metrics.py` retrieves metrics for each configured organization and skips excluded repositories.
 - `metrics_data/data/` holds those JSON snapshots. `src/metrics-data.js` picks one (via `DATA_FILE`) to populate the static site.
 
-
 ## Development and Software Delivery Lifecycle
+
 <!-- This section provides an overview of how this project typically manages code changes and delivers software updates. It is intended to help contributors understand the general flow of work, not to set mandatory procedures. Programs and teams may adjust these practices to meet their own requirements, governance structures, or release schedules. -->
 
 Project team members with write access work directly in this repository. External contributors follow the same general workflow but submit changes through a fork and cannot merge their own pull requests. Additional guidance for contributing is available in:
@@ -58,7 +68,6 @@ This project aligns with the organization’s common approach to versioning, pre
 [Release Guidelines (OSPO Guide)](https://dsacms.github.io/ospo-guide/outbound/release-guidelines/)
 
 These guidelines outline agency-wide expectations for semantic versioning, release candidates, GitHub releases, and associated review and communication practices. Individual projects may follow this model in full or tailor it to their operational needs.
-
 
 ## Local Development
 
@@ -71,7 +80,7 @@ npm run dev
 
 This starts Eleventy in serve mode and rebuilds on changes.
 
-To generate a new metrics snapshot, install the Python dependencies, set a `GH_TOKEN` with access to the org, then run:
+To generate a new metrics snapshot, install the Python dependencies, set a `GH_TOKEN` with access to the configured organizations, then run:
 
 ```
 pip install -r requirements.txt
@@ -86,8 +95,9 @@ export GH_TOKEN=<your_token>
 python3 scripts/generate_metrics.py 2025-08-07 2026-08-07
 ```
 
-`end_date` is optional and defaults to today. The output is written to `metrics_data/data/`; update `DATA_FILE` in [src/metrics-data.js](src/metrics-data.js) to point the site at the new file.
+`end_date` is optional and defaults to today. The output is written to `metrics_data/data/` as one object keyed by organization.
 
+`repository_sources.json` contain the list of GitHub organizations to retrieve data as well as repository `exclude` list to filter out excluded repositories. The site aggregates the configured organizations; update `DATA_FILE` in [src/metrics-data.js](src/metrics-data.js) to point it at the generated file.
 
 ## Coding Style and Linters
 
