@@ -305,7 +305,14 @@ eleventyExcludeFromCollections: true
     color:var(--pine-light);
   }
   .repo-list .bar-wrap{position:relative;padding-bottom:.55rem}
-  .repo-list .name{font-weight:500}
+  .repo-list .name{
+    color:inherit;
+    font-weight:500;
+    text-decoration:underline;
+    text-decoration-color:rgba(30,70,51,.4);
+    text-underline-offset:.15em;
+  }
+  .repo-list .name:hover{text-decoration-color:var(--pine)}
   .repo-list .bar{
     position:absolute;
     left:0;bottom:0;
@@ -785,10 +792,28 @@ function buildRepos(){
   const max = Math.max(...DATA.topRepos.map(r=>r.commits));
   DATA.topRepos.forEach((r,i)=>{
     const li = document.createElement('li');
-    li.innerHTML = `
-      <span class="rank">${i+1}</span>
-      <span class="bar-wrap"><span class="name">${r.name}</span><span class="bar" data-w="${(r.commits/max*100).toFixed(1)}"></span></span>
-      <span class="count">${r.commits.toLocaleString()}</span>`;
+    const rank = document.createElement('span');
+    rank.className = 'rank';
+    rank.textContent = i + 1;
+
+    const barWrap = document.createElement('span');
+    barWrap.className = 'bar-wrap';
+
+    const name = document.createElement('a');
+    name.className = 'name';
+    name.href = r.url;
+    name.textContent = r.name;
+
+    const bar = document.createElement('span');
+    bar.className = 'bar';
+    bar.dataset.w = (r.commits/max*100).toFixed(1);
+
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = r.commits.toLocaleString();
+
+    barWrap.append(name, bar);
+    li.append(rank, barWrap, count);
     list.appendChild(li);
   });
   const obs = new IntersectionObserver(entries=>{

@@ -27,7 +27,11 @@ function topReposByCommits(repos, limit = 10) {
   return [...repos]
     .sort((a, b) => b.total_commit_count - a.total_commit_count)
     .slice(0, limit)
-    .map((repo) => ({ name: repo.name, commits: repo.total_commit_count }));
+    .map((repo) => ({
+      name: repo.name,
+      url: repo.url,
+      commits: repo.total_commit_count,
+    }));
 }
 
 function uniqueLocations(repos) {
