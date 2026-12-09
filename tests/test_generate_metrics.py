@@ -37,7 +37,6 @@ class GenerateMetricsTests(unittest.TestCase):
         class Repo:
             def __init__(self, name):
                 self.name = name
-                self.archived = False
                 self.html_url = f"https://github.com/DSACMS/{name}"
                 self.description = ""
 

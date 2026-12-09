@@ -347,7 +347,7 @@ class GithubMetrics:
 
         repos = []
         for repo in org.get_repos(type="public"):
-            if repo.archived or repo.name in excluded_repositories:
+            if repo.name in excluded_repositories:
                 continue
             self._check_rate_limit()
             repos.append(repo)

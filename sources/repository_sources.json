@@ -17,7 +17,8 @@
     "dsac_quarto_demo",
     "npd-data",
     "emmy-agent-marketplace",
-    "fdsh-utils"
+    "fdsh-utils",
+    "durc_is_crud"
   ]
   },
   "GSA-SHARE-IT": {
