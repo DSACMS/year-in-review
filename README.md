@@ -31,8 +31,8 @@ A list of core team members responsible for the code and documentation in this r
 
 ```
 .
-├── github_metrics.py
 ├── scripts/
+│   ├── github_metrics.py
 │   └── generate_metrics.py
 ├── metrics_data/
 │   └── data/
@@ -42,8 +42,8 @@ A list of core team members responsible for the code and documentation in this r
     └── _includes/
 ```
 
-- `github_metrics.py` pulls commit, contributor, star, watcher, fork, and merged-PR counts from the GitHub API.
-- `scripts/generate_metrics.py` is the CLI entrypoint that runs `github_metrics.py` for a date range and writes a JSON snapshot.
+- `scripts/github_metrics.py` pulls commit, contributor, star, watcher, fork, and merged-PR counts from the GitHub API.
+- `scripts/generate_metrics.py` is the CLI entrypoint that runs `scripts/github_metrics.py` for a date range and writes a JSON snapshot.
 - `metrics_data/data/` holds those JSON snapshots. `src/metrics-data.js` picks one (via `DATA_FILE`) to populate the static site.
 
 
