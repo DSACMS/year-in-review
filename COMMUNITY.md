@@ -68,6 +68,54 @@ TODO: A list of CONTRIBUTORS is generated below using contributors.yml located i
 ![](https://img.shields.io/github/contributors/{{ cookiecutter.project_org }}/{{ cookiecutter.project_repo_name }}?style=flat-square&label=Contributor%20Count(incl.%20bots)) 
 
 <!-- readme: contributors -start -->
+<table>
+	<tbody>
+		<tr>
+            <td align="center">
+                <a href="https://github.com/kmsheikh">
+                    <img src="https://avatars.githubusercontent.com/u/116920219?v=4" width="100;" alt="kmsheikh"/>
+                    <br />
+                    <sub><b>Kiran Maya Sheikh</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/isaac-rtc">
+                    <img src="https://avatars.githubusercontent.com/u/194465296?v=4" width="100;" alt="isaac-rtc"/>
+                    <br />
+                    <sub><b>Isaac Guzman</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/natalialuzuriaga">
+                    <img src="https://avatars.githubusercontent.com/u/29980737?v=4" width="100;" alt="natalialuzuriaga"/>
+                    <br />
+                    <sub><b>Natalia Luzuriaga</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/zionmich">
+                    <img src="https://avatars.githubusercontent.com/u/113551695?v=4" width="100;" alt="zionmich"/>
+                    <br />
+                    <sub><b>zionmich</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/decause-gov">
+                    <img src="https://avatars.githubusercontent.com/u/107957201?v=4" width="100;" alt="decause-gov"/>
+                    <br />
+                    <sub><b>decause-gov</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/DinneK">
+                    <img src="https://avatars.githubusercontent.com/u/63877492?v=4" width="100;" alt="DinneK"/>
+                    <br />
+                    <sub><b>Dinne Kopelevich</b></sub>
+                </a>
+            </td>
+		</tr>
+	<tbody>
+</table>
 <!-- readme: contributors -end -->
 
 
