@@ -842,12 +842,6 @@ function buildRepos(){
 }
 
 loadYearInReviewData().then((data) => {
-  DATA = data;
-  if (data.period.start && data.period.end) {
-    document.getElementById('eyebrowPeriod').textContent =
-      `${formatPeriodDate(data.period.start)} — ${formatPeriodDate(data.period.end)} · Year in Review`;
-    document.getElementById('durationLabel').textContent = formatDuration(data.period.start, data.period.end);
-  }
   document.querySelectorAll('.panel').forEach(p=>panelObserver.observe(p));
   buildForest();
   buildMetricCells();
