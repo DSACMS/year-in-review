@@ -79,11 +79,17 @@ eleventyExcludeFromCollections: true
     font-style:italic;
     color:var(--bark);
   }
+  .hero h1 .year{color:var(--bark)}
   .hero p{
     margin-top:1.4rem;
     max-width:44ch;
     color:var(--ink-soft);
     font-size:1.05rem;
+  }
+  .hero .seed-caption{
+    margin-top:.5rem;
+    font-size:.85rem;
+    letter-spacing:.04em;
   }
   .seed{
     margin-top:2.4rem;
@@ -305,7 +311,14 @@ eleventyExcludeFromCollections: true
     color:var(--pine-light);
   }
   .repo-list .bar-wrap{position:relative;padding-bottom:.55rem}
-  .repo-list .name{font-weight:500}
+  .repo-list .name{
+    color:inherit;
+    font-weight:500;
+    text-decoration:underline;
+    text-decoration-color:rgba(30,70,51,.4);
+    text-underline-offset:.15em;
+  }
+  .repo-list .name:hover{text-decoration-color:var(--pine)}
   .repo-list .bar{
     position:absolute;
     left:0;bottom:0;
@@ -361,8 +374,8 @@ eleventyExcludeFromCollections: true
 
 <!-- ============ HERO ============ -->
 <header class="hero">
-  <div class="eyebrow" id="eyebrowPeriod">Year in Review</div>
-  <h1>Every commit is a <em>seed.</em></h1>
+  <div class="eyebrow" id="eyebrowPeriod">Open Source Program Office at the Centers for Medicare & Medicaid Services</div>
+  <h1><span class="year">2026</span><br> Year in Review</h1>
   <p><span id="durationLabel">Twelve months</span> of Open Source activity, told as it happened: something small, planted in spring, that would not stop growing.</p>
   <svg class="seed" viewBox="0 0 64 64" aria-hidden="true">
     <path d="M32 54 V34" stroke="#3A6B4E" stroke-width="3" stroke-linecap="round"/>
@@ -370,6 +383,7 @@ eleventyExcludeFromCollections: true
     <path d="M32 34 C 40 30, 44 22, 42 14 C 34 16, 30 24, 32 34 Z" fill="#5D8F5F"/>
     <ellipse cx="32" cy="56" rx="14" ry="3.5" fill="#6B4A32" opacity=".35"/>
   </svg>
+  <p class="seed-caption">Every commit is a seed.</p>
   <div class="scroll-hint">Scroll to grow</div>
 </header>
 
@@ -785,10 +799,28 @@ function buildRepos(){
   const max = Math.max(...DATA.topRepos.map(r=>r.commits));
   DATA.topRepos.forEach((r,i)=>{
     const li = document.createElement('li');
-    li.innerHTML = `
-      <span class="rank">${i+1}</span>
-      <span class="bar-wrap"><span class="name">${r.name}</span><span class="bar" data-w="${(r.commits/max*100).toFixed(1)}"></span></span>
-      <span class="count">${r.commits.toLocaleString()}</span>`;
+    const rank = document.createElement('span');
+    rank.className = 'rank';
+    rank.textContent = i + 1;
+
+    const barWrap = document.createElement('span');
+    barWrap.className = 'bar-wrap';
+
+    const name = document.createElement('a');
+    name.className = 'name';
+    name.href = r.url;
+    name.textContent = r.name;
+
+    const bar = document.createElement('span');
+    bar.className = 'bar';
+    bar.dataset.w = (r.commits/max*100).toFixed(1);
+
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = r.commits.toLocaleString();
+
+    barWrap.append(name, bar);
+    li.append(rank, barWrap, count);
     list.appendChild(li);
   });
   const obs = new IntersectionObserver(entries=>{
