@@ -842,6 +842,7 @@ function buildRepos(){
 }
 
 loadYearInReviewData().then((data) => {
+  DATA = data;
   document.querySelectorAll('.panel').forEach(p=>panelObserver.observe(p));
   buildForest();
   buildMetricCells();
