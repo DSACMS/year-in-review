@@ -1,0 +1,13 @@
+{
+  "display_name": "OHDSI",
+  "eyebrow": "Observational Health Data Sciences and Informatics",
+  "description": "OHDSI Year in Review",
+  "exclude_bots": true,
+  "show_locations": true,
+  "sources": [
+    {
+      "org": "OHDSI",
+      "exclude": []
+    }
+  ]
+}

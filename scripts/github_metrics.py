@@ -34,8 +34,9 @@ import requests
 
 
 class GithubMetrics:
-    def __init__(self, token, filename=None, log_history_start=None, log_history_end=None):
+    def __init__(self, token, filename=None, log_history_start=None, log_history_end=None, exclude_bots=False):
         self.now = datetime.now(timezone.utc)
+        self.exclude_bots = exclude_bots
         self.log_history_start = log_history_start
         self.log_history_end = log_history_end
 
@@ -76,6 +77,20 @@ class GithubMetrics:
         output JSON."""
         print(f"  {message}")
         repo_data.setdefault("errors", []).append(message)
+
+    def _is_bot(self, author):
+        """Whether a GitHub account (or a git author name) belongs to a bot,
+        e.g. dependabot[bot] or copilot-swe-agent[bot]."""
+        if author is None:
+            return False
+        if isinstance(author, str):
+            return author.lower().endswith("[bot]")
+        if getattr(author, "type", None) == "Bot":
+            return True
+        return (getattr(author, "login", "") or "").lower().endswith("[bot]")
+
+    def _skip_author(self, author):
+        return self.exclude_bots and self._is_bot(author)
 
     def _in_period(self, dt):
         """Whether a tz-aware datetime falls within [start_date, end_date]."""
@@ -155,6 +170,9 @@ class GithubMetrics:
                 author, iso_date_str = line.split("|", 1)
                 commit_dt = datetime.fromisoformat(iso_date_str)
 
+                if self._skip_author(author.rsplit(" <", 1)[0]):
+                    continue
+
                 if author not in author_first_commit or commit_dt < author_first_commit[author]:
                     author_first_commit[author] = commit_dt
 
@@ -233,6 +251,8 @@ class GithubMetrics:
                 author = contributor.author  # NamedUser, Organization, or None
                 if author is None:
                     continue  # commits not linked to a GitHub account
+                if self._skip_author(author):
+                    continue
 
                 weeks_in_period = [w for w in contributor.weeks if w.c > 0 and self._in_period(w.w)]
                 if not weeks_in_period:
@@ -267,6 +287,8 @@ class GithubMetrics:
             weekly_buckets = {}
 
             for contributor in stats:
+                if self._skip_author(contributor.author):
+                    continue
                 for week in contributor.weeks:
                     if week.c <= 0 or not self._in_period(week.w):
                         continue
@@ -330,7 +352,51 @@ class GithubMetrics:
 
     # ---- Orchestration -------------------------------------------------------
 
+    def _empty_snapshot(self):
+        return {
+            "period": {"start": self.log_history_start, "end": self.log_history_end},
+            "generated_at": self.now.isoformat(),
+            "total_repo_count": 0,
+            "repos": [],
+        }
+
+    def _collect_repo(self, repo):
+        """Fetch every metric for one repository."""
+        print(f"Processing repo: {repo.name}")
+
+        repo_data = {
+            "name": repo.name,
+            "url": repo.html_url,
+            "description": repo.description,
+            "errors": [],
+        }
+
+        stats = self._get_repo_stats(repo, repo_data)
+        self.get_commit_data(repo_data, stats)
+        self.get_contributors(repo, repo_data, stats)
+        self.get_light_metrics(repo, repo_data)
+        self.get_love_metrics(repo, repo_data)
+
+        # A repo with any recorded error has unreliable numbers (partial
+        # or zeroed-out counts) rather than genuinely being inactive -
+        # data_complete lets downstream rendering (or you) distinguish
+        # "really 0" from "we couldn't fetch this."
+        repo_data["data_complete"] = len(repo_data["errors"]) == 0
+        return repo_data
+
+    def _finish_snapshot(self, data):
+        data["total_repo_count"] = len(data["repos"])
+
+        # Pre-sort for the "Top 10 repos" section so downstream rendering
+        # doesn't need to re-derive it.
+        data["top_repos_by_commits"] = [
+            r["name"]
+            for r in sorted(data["repos"], key=lambda r: r["total_commit_count"], reverse=True)[:10]
+        ]
+        return data
+
     def get_data(self, org_name, excluded_repositories=()):
+        """Metrics for every public repository in an organization."""
         try:
             org = self.g.get_organization(org_name)
         except Exception as e:
@@ -338,12 +404,7 @@ class GithubMetrics:
             raise
 
         excluded_repositories = set(excluded_repositories)
-        data = {
-            "period": {"start": self.log_history_start, "end": self.log_history_end},
-            "generated_at": self.now.isoformat(),
-            "total_repo_count": 0,
-            "repos": [],
-        }
+        data = self._empty_snapshot()
 
         repos = []
         for repo in org.get_repos(type="public"):
@@ -352,42 +413,23 @@ class GithubMetrics:
             self._check_rate_limit()
             repos.append(repo)
 
-        total_repos = 0
         for repo in repos:
-            total_repos += 1
-            print(f"Processing repo: {repo.name}")
+            data["repos"].append(self._collect_repo(repo))
 
-            repo_data = {
-                "name": repo.name,
-                "url": repo.html_url,
-                "description": repo.description,
-                "errors": [],
-            }
+        return self._finish_snapshot(data)
 
-            stats = self._get_repo_stats(repo, repo_data)
-            self.get_commit_data(repo_data, stats)
-            self.get_contributors(repo, repo_data, stats)
-            self.get_light_metrics(repo, repo_data)
-            self.get_love_metrics(repo, repo_data)
+    def get_repo_data(self, full_name):
+        """Metrics for a single repository, given as "owner/name"."""
+        try:
+            repo = self.g.get_repo(full_name)
+        except Exception as e:
+            print(f"Error getting repository {full_name}: {e}")
+            raise
 
-            # A repo with any recorded error has unreliable numbers (partial
-            # or zeroed-out counts) rather than genuinely being inactive -
-            # data_complete lets downstream rendering (or you) distinguish
-            # "really 0" from "we couldn't fetch this."
-            repo_data["data_complete"] = len(repo_data["errors"]) == 0
-
-            data["repos"].append(repo_data)
-
-        data["total_repo_count"] = total_repos
-
-        # Pre-sort for the "Top 10 repos" section so downstream rendering
-        # doesn't need to re-derive it.
-        data["top_repos_by_commits"] = [
-            r["name"]
-            for r in sorted(data["repos"], key=lambda r: r["total_commit_count"], reverse=True)[:10]
-        ]
-
-        return data
+        self._check_rate_limit()
+        data = self._empty_snapshot()
+        data["repos"].append(self._collect_repo(repo))
+        return self._finish_snapshot(data)
 
     def save_data(self, data):
         if not self.filename:

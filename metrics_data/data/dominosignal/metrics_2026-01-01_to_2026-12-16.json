@@ -1,0 +1,72 @@
+{
+  "FertigLab/dominoSignal": {
+    "period": {
+      "start": "2026-01-01",
+      "end": "2026-12-16"
+    },
+    "generated_at": "2026-12-16T22:08:35.780613+00:00",
+    "total_repo_count": 1,
+    "repos": [
+      {
+        "name": "dominoSignal",
+        "url": "https://github.com/FertigLab/dominoSignal",
+        "description": "A software package for connecting cell level features in single cell RNA sequencing data with receptor ligand activity.",
+        "errors": [],
+        "total_commit_count": 149,
+        "commits_per_week": {
+          "2026-W10": 5,
+          "2026-W15": 9,
+          "2026-W47": 2,
+          "2026-W16": 2,
+          "2026-W46": 2,
+          "2026-W07": 8,
+          "2026-W08": 30,
+          "2026-W09": 12,
+          "2026-W11": 2,
+          "2026-W14": 12,
+          "2026-W17": 4,
+          "2026-W18": 1,
+          "2026-W19": 3,
+          "2026-W21": 1,
+          "2026-W36": 10,
+          "2026-W37": 18,
+          "2026-W39": 23,
+          "2026-W40": 4,
+          "2026-W45": 1
+        },
+        "contributors": [
+          {
+            "name": "jwokaty",
+            "location": null,
+            "company": null,
+            "commit_count": 4,
+            "is_new": false
+          },
+          {
+            "name": "dimalvovs",
+            "location": null,
+            "company": null,
+            "commit_count": 1,
+            "is_new": false
+          },
+          {
+            "name": "kjkrishnan",
+            "location": null,
+            "company": null,
+            "commit_count": 141,
+            "is_new": false
+          }
+        ],
+        "committer_count": 3,
+        "stargazers_count": 8,
+        "watchers_count": 0,
+        "forks_count": 4,
+        "merged_pr_count": 23,
+        "data_complete": true
+      }
+    ],
+    "top_repos_by_commits": [
+      "dominoSignal"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "display_name": "dominoSignal",
+  "eyebrow": "Fertig Lab",
+  "description": "dominoSignal Year in Review",
+  "exclude_bots": true,
+  "show_locations": true,
+  "sources": [
+    {
+      "repo": "FertigLab/dominoSignal"
+    }
+  ]
+}

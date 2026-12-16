@@ -1,6 +1,5 @@
-// Points at one generated snapshot from metrics_data/data/ (see scripts/generate_metrics.py).
-// Update this filename to feature a different run.
-const DATA_FILE = "metrics_2026-01-01_to_2026-12-09.json";
+// Each page passes the URL of its generated snapshot (see scripts/generate_metrics.py
+// and src/_data/projects.js). The root page's snapshot is set in src/index.njk.
 
 const EMPTY_DATA = {
   period: { start: null, end: null },
@@ -61,9 +60,9 @@ function getSnapshotData(raw) {
   };
 }
 
-export async function loadYearInReviewData() {
+export async function loadYearInReviewData(dataUrl) {
   try {
-    const res = await fetch(`data/${DATA_FILE}`);
+    const res = await fetch(dataUrl);
     const raw = await res.json();
     const snapshot = getSnapshotData(raw);
     const repos = snapshot.repos;

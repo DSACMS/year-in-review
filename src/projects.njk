@@ -1,0 +1,19 @@
+---
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "/{{ project.slug }}/"
+eleventyExcludeFromCollections: true
+---
+{#- One Year in Review page per folder in projects/ (see src/_data/projects.js). -#}
+{%- set yir = {
+  name: project.name,
+  eyebrow: project.eyebrow,
+  description: project.description,
+  year: project.year,
+  showLocations: project.showLocations,
+  modulePath: "../metrics-data.js",
+  dataUrl: "../data/" ~ project.slug ~ "/" ~ project.dataFile
+} -%}
+{% include "year-in-review.njk" %}
