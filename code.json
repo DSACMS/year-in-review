@@ -1,7 +1,8 @@
 {
   "name": "year-in-review",
+  "version": "",
   "description": "A Year in Review prototype documenting the OSPOs impact and activity.",
-  "longDescription": "A single-page, self-contained web report that summarizes a year of the CMS Open Source Program Office activity and impact on GitHub. Inspired by the Twitter Open Source Year in Review format, the prototype reframes standard OSS health metrics \u2014 commits, contributors, stars, watchers, forks, and merged pull requests \u2014 around the DSACMS repository maturity model, in which a project growth is visualized as a tree maturing from a private seedling (Tier 0) to a community-governed tree (Tier 4).",
+  "longDescription": "A single-page, self-contained web report that summarizes a year of the CMS Open Source Program Office activity and impact on GitHub. Inspired by the Twitter Open Source Year in Review format, the prototype reframes standard OSS health metrics — commits, contributors, stars, watchers, forks, and merged pull requests — around the DSACMS repository maturity model, in which a project growth is visualized as a tree maturing from a private seedling (Tier 0) to a community-governed tree (Tier 4).",
   "status": "Development",
   "permissions": {
     "licenses": [
@@ -12,16 +13,21 @@
     ],
     "usageType": [
       "openSource"
-    ]
+    ],
+    "exemptionText": ""
   },
   "organization": "Centers for Medicare & Medicaid Services",
   "repositoryURL": "https://github.com/DSACMS/year-in-review",
   "repositoryHost": "github.com/DSACMS",
   "repositoryVisibility": "public",
+  "homepageURL": "",
+  "downloadURL": "",
+  "disclaimerURL": "",
+  "disclaimerText": "",
   "vcs": "git",
-  "laborHours": 6154.59,
+  "laborHours": 6718,
   "reuseFrequency": {
-    "forks": 0,
+    "forks": 4,
     "clones": 0
   },
   "platforms": [
@@ -41,10 +47,13 @@
   "maintenance": "internal",
   "contractNumber": [],
   "SBOM": "https://github.com/DSACMS/year-in-review/network/dependencies",
+  "relatedCode": [],
+  "reusedCode": [],
+  "partners": [],
   "date": {
-    "created": "2026-06-30T18:09:01Z",
-    "lastModified": "2026-08-04T17:17:42Z",
-    "metadataLastUpdated": "2026-08-04T17:17:42Z"
+    "created": "2026-06-30T18:08:57Z",
+    "lastModified": "2026-08-14T19:53:19Z",
+    "metadataLastUpdated": "2027-01-01T04:58:05.395Z"
   },
   "tags": [
     "website",
